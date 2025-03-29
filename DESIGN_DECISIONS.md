@@ -67,3 +67,32 @@ The application simulates a financial **wallet system**, where users can:
 - Enable pagination and filtering on transaction history
 - Improve test coverage with integration and load tests
 - Add CI/CD pipeline and deploy on cloud infrastructure
+- Change design arch to async processing and messaging
+
+---
+
+## 🔄 Future Architecture: Asynchronous Messaging with Kafka
+
+To support high throughput and decoupled services, the system can be evolved to an **event-driven architecture** using a message broker like **Apache Kafka**, **RabbitMQ**, or **Amazon SNS/SQS**.
+
+### Benefits:
+
+- ✅ Decouple synchronous operations like deposit, withdrawal, and transfer
+- ✅ Improve system scalability and elasticity under high load
+- ✅ Enable better observability and traceability via event logs
+- ✅ Prepare the system for microservices evolution
+
+### Example:
+
+- Controllers publish events to a Kafka topic (e.g., `wallet-transactions`)
+- A consumer service processes the transaction asynchronously and updates the database
+- A Dead Letter Queue (DLQ) can be added for failed messages
+
+### Potential Technologies:
+
+- Apache Kafka with Spring Kafka
+- RabbitMQ with Spring AMQP
+- AWS SNS + SQS
+- Debezium + Kafka for CDC (Change Data Capture)
+
+This shift would allow the wallet system to scale horizontally and maintain responsiveness under pressure, while preparing for distributed or microservice architecture.
